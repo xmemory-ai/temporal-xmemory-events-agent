@@ -86,7 +86,7 @@ async def events_remember(ctx: RunContextWrapper[StageContext], text: str) -> st
     state = ctx.context
     try:
         status = await _events(ctx).write_durable(
-            text, extraction_logic="deep", max_wait=WRITE_MAX_WAIT, max_poll_interval=WRITE_MAX_POLL_INTERVAL
+            text, max_wait=WRITE_MAX_WAIT, max_poll_interval=WRITE_MAX_POLL_INTERVAL
         )
     except ApplicationError as exc:
         state.memory_write_failures += 1

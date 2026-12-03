@@ -1517,8 +1517,8 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6" },
     { name = "temporalio", extras = ["openai-agents", "opentelemetry"], specifier = ">=1.30,<2" },
     { name = "trafilatura", specifier = ">=2.2" },
-    { name = "xmemory-ai", specifier = ">=0.20" },
-    { name = "xmemory-temporal", specifier = ">=1.0.0" },
+    { name = "xmemory-ai", specifier = ">=0.28.2" },
+    { name = "xmemory-temporal", specifier = ">=1.2.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1761,26 +1761,26 @@ wheels = [
 
 [[package]]
 name = "xmemory-ai"
-version = "0.20.0"
+version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/d5/f8866238cc2f6a2ad35c96fe6c6b6a0fbb4b3fb4be1d62fbbd42b9722a36/xmemory_ai-0.20.0.tar.gz", hash = "sha256:2d8ed36f1863332ec2ba484eb4648bc9094a6824293b04c6cbc0bc267628de11", size = 87674, upload-time = "2026-09-12T06:02:41.032Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7b/e4/80aa1e984715762d07a5b94240876544b17c803cd25e1cfd0f709394196f/xmemory_ai-1.0.0.tar.gz", hash = "sha256:ed13d6e21e623ce4b76f8113045ba05eb8a02536847ae64ce40ebfcdf00139b5", size = 120840, upload-time = "2026-12-03T14:08:47.774Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/74/e79a9da532edd48c0230638e96c3262f4a4ae78d87b47b235cb8b4380712/xmemory_ai-0.20.0-py3-none-any.whl", hash = "sha256:c78a809ed6b5f71b0ebca0f467312beafb2af2072aa20185cb7edc5df6b083ba", size = 48652, upload-time = "2026-09-12T06:02:39.74Z" },
+    { url = "https://files.pythonhosted.org/packages/24/ad/0fbf57eb4c818e13bec2a42e892b6e13976d6a6c8b55e067122cbfeb90d1/xmemory_ai-1.0.0-py3-none-any.whl", hash = "sha256:72ae090166fc8d9e55b4345305e500d2a9ec5e7a9c199d58b22db84ea4b957da", size = 61440, upload-time = "2026-12-03T14:08:46.593Z" },
 ]
 
 [[package]]
 name = "xmemory-temporal"
-version = "1.0.0"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "temporalio" },
     { name = "xmemory-ai" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d3/f3/896ce66d1f008cc0fa70811790ecaefad2c291519a7944bdc3754f73e305/xmemory_temporal-1.0.0.tar.gz", hash = "sha256:999cd728c38768ff6de7b03efe73d4217da88d312d19345cd834bd8390477479", size = 30824, upload-time = "2026-09-14T21:10:17.875Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7b/04/e4c1a4d6aeecddff16a5be4b00886af8b6d30aa62e6677468cc934b04991/xmemory_temporal-1.2.0.tar.gz", hash = "sha256:638813168bb84ccfd2b7a1ce4be2deb843ea8c8d9a1632f8a59e6075b90b3f9e", size = 32651, upload-time = "2026-12-01T18:27:17.31Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/89/8a/1e0fb4561a4aef25fabaa43102e50fd0a4410878732a433a8636d9645ec6/xmemory_temporal-1.0.0-py3-none-any.whl", hash = "sha256:2226f705cf5db8c18ff97100dc61273039782e42dc236d0277781518bd7b77bb", size = 29482, upload-time = "2026-09-14T21:10:16.493Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/8d/107b5c7d226adad202882952fdcb16c1164d73048ad6e0f4334a2280efe7/xmemory_temporal-1.2.0-py3-none-any.whl", hash = "sha256:d6701565ab23c59fb07183a19317597ce4dca62240a6a7d7122be9b8db78fb96", size = 30836, upload-time = "2026-12-01T18:27:16.085Z" },
 ]

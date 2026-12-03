@@ -31,10 +31,10 @@ class BoardHandle:
             summary=f"board read: {len(question)} chars",
         )
 
-    async def write(self, text: str, *, deep: bool = False) -> BoardWriteOutput:
+    async def write(self, text: str) -> BoardWriteOutput:
         return await workflow.execute_activity(
             ACTIVITY_BOARD_WRITE,
-            BoardWriteInput(text=text, deep=deep),
+            BoardWriteInput(text=text),
             result_type=BoardWriteOutput,
             start_to_close_timeout=WRITE_TIMEOUT,
             retry_policy=_WRITE_RETRY,

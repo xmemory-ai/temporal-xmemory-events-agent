@@ -65,7 +65,6 @@ async def test_live_cycle_processes_a_real_conference(
             instance_id=targets.events.instance_id,
             url=targets.events.url,
             api_key_env=effective_api_key_env(targets.events),
-            default_extraction_logic="deep",
         )
     )
     config = temporal_env.client.config()

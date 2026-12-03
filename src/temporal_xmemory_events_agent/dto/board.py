@@ -20,7 +20,7 @@ class BoardReadOutput(FrozenTightBaseModel):
 
 class BoardWriteInput(FrozenTightBaseModel):
     text: str
-    deep: bool = False
+    deep: bool = Field(default=False, description="Ignored; kept so a write an older worker scheduled still loads")
 
 
 class BoardWriteOutput(FrozenTightBaseModel):
