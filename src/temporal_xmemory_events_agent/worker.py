@@ -51,7 +51,6 @@ def events_plugin(settings: Settings) -> XmemoryPlugin:
         instance_id=require_instance_id(target),
         url=target.url,
         api_key_env=effective_api_key_env(target),
-        default_extraction_logic="deep",
     )
     return XmemoryPlugin(config)
 

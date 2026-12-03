@@ -9,7 +9,7 @@ import logging
 from typing import Any
 
 from temporalio import activity
-from xmemory import AsyncInstanceAPI, AsyncXmemoryClient, ExtractionLogic, ReadMode
+from xmemory import AsyncInstanceAPI, AsyncXmemoryClient, ReadMode
 from xmemory_temporal import to_application_error
 from xmemory_temporal.config import client_timeout_seconds
 
@@ -69,9 +69,8 @@ class BoardActivities:
 
     @activity.defn(name=ACTIVITY_BOARD_WRITE)
     async def board_write(self, request: BoardWriteInput) -> BoardWriteOutput:
-        logic = ExtractionLogic.DEEP if request.deep else ExtractionLogic.FAST
         try:
-            result = await self.instance.write(request.text, extraction_logic=logic, timeout=self._timeout())
+            result = await self.instance.write(request.text, timeout=self._timeout())
         except Exception as exc:
             raise to_application_error(exc) from None
         return BoardWriteOutput(

@@ -5,7 +5,7 @@ import logging
 from collections.abc import Awaitable, Callable
 from typing import TypeVar
 
-from xmemory import AsyncXmemoryClient, ExtractionLogic, ReadMode, SchemaType, XmemoryAPIError
+from xmemory import AsyncXmemoryClient, ReadMode, SchemaType, XmemoryAPIError
 
 from temporal_xmemory_events_agent.dto.targets import MemoryTarget
 from temporal_xmemory_events_agent.errors import ConfigurationError
@@ -76,14 +76,11 @@ async def delete_instance(target: MemoryTarget, instance_id: str) -> None:
         logger.info("deleted %s instance %s", target.name, instance_id)
 
 
-async def write_text(target: MemoryTarget, text: str, *, deep: bool = False) -> str:
-    """Synchronous text write; returns the write id. Deep extraction is slower but more thorough."""
-    logic = ExtractionLogic.DEEP if deep else ExtractionLogic.FAST
+async def write_text(target: MemoryTarget, text: str) -> str:
+    """Synchronous text write; returns the write id."""
     async with open_client(target) as client:
         instance = client.instance(require_instance_id(target))
-        result = await with_retries(
-            f"{target.name} write", lambda: instance.write(text, extraction_logic=logic, timeout=WRITE_TIMEOUT_SECONDS)
-        )
+        result = await with_retries(f"{target.name} write", lambda: instance.write(text, timeout=WRITE_TIMEOUT_SECONDS))
         return result.write_id
 
 

@@ -40,7 +40,7 @@ Once it has run for a while you can ask things like "Which AI conferences in Eur
 
 - Python 3.12+, [uv](https://docs.astral.sh/uv/), and the Temporal CLI for a local dev server (free; `temporal server start-dev`).
 - An **OpenAI API key**. Each cycle spends model turns (up to 40 per stage by default) and hosted web search calls; the default model in the template is `gpt-5.4-mini`. Budgets live in `config.yml`: cycle interval 12 hours, at most 10 events processed per cycle, 3 in parallel, 25 fetches per stage.
-- An **xmemory account and API key**, for two instances created from `schema/`. Each memory write is an extraction on your xmemory plan; deep writes take tens of seconds, so a cycle with several events takes minutes.
+- An **xmemory account and API key**, for two instances created from `schema/`. Each memory write is an extraction on your xmemory plan; writes take tens of seconds, so a cycle with several events takes minutes.
 - **There is no keyless demo.** Every run and the memory-backed tests need a real xmemory key; the model is real too, except in tests, where it is scripted. Only the unit tests (page cleaner, fetch activity, parsing, config, schema structure) run without any credentials.
 
 ## Step-by-step guide
@@ -172,7 +172,7 @@ uv run temporal-xmemory-events-agent ask "Which AI conferences in Europe have a 
 uv run temporal-xmemory-events-agent board "What did the latest runs do, and which sources are good?"
 ```
 
-In the Temporal UI each cycle shows the `events-scout` run, one Discovery child, one processing child per event, and inside them the model, fetch, board and xmemory activities. Deep memory writes take tens of seconds each, so a cycle with several events takes a few minutes. The xmemory console shows Event and Run rows as they land.
+In the Temporal UI each cycle shows the `events-scout` run, one Discovery child, one processing child per event, and inside them the model, fetch, board and xmemory activities. Memory writes take tens of seconds each, so a cycle with several events takes a few minutes. The xmemory console shows Event and Run rows as they land.
 
 ## How memory is written
 
@@ -189,7 +189,7 @@ uv run pytest -m memory                          # real xmemory instances, scrip
 OPENAI_MODEL=gpt-5.4-mini uv run pytest -m live  # real model against the real web; costs money
 ```
 
-There is no fake xmemory. The unit tier (cleaner, robots, fetch activity, parsing, briefs, config, schema structure) needs nothing. The `memory` tier needs `XMEM_API_KEY` exported (pytest does not read `.env`) and `XMEM_API_URL` unless the default server is meant: a session fixture creates throwaway instances from the two schemas, the tests run the real activities and workflows against them on a local Temporal dev server with a scripted model and fixture-backed web pages, and the instances are deleted afterwards (`--keep-instances` keeps them). Deep writes take tens of seconds, so that tier runs in about fifteen minutes. The `live` test additionally needs `OPENAI_API_KEY` and `OPENAI_MODEL`.
+There is no fake xmemory. The unit tier (cleaner, robots, fetch activity, parsing, briefs, config, schema structure) needs nothing. The `memory` tier needs `XMEM_API_KEY` exported (pytest does not read `.env`) and `XMEM_API_URL` unless the default server is meant: a session fixture creates throwaway instances from the two schemas, the tests run the real activities and workflows against them on a local Temporal dev server with a scripted model and fixture-backed web pages, and the instances are deleted afterwards (`--keep-instances` keeps them). Writes take tens of seconds, so that tier runs in about fifteen minutes. The `live` test additionally needs `OPENAI_API_KEY` and `OPENAI_MODEL`.
 
 CI (`.github/workflows/ci.yml`) runs the gates and the unit tier on every push and pull request, and the `memory` tier on pushes to `main` when the repository has an `XMEM_API_KEY` secret (and, optionally, an `XMEM_API_URL` variable).
 

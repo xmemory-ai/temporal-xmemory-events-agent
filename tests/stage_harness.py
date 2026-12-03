@@ -47,7 +47,6 @@ async def stage_worker(
             instance_id=targets.events.instance_id,
             url=targets.events.url,
             api_key_env=effective_api_key_env(targets.events),
-            default_extraction_logic="deep",
         )
     )
     # Bounded model-activity retries: an exhausted script must fail a stage, not retry forever.

@@ -91,7 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("remember", help="write free text to a memory (team members, attendance, notes)")
     _add_common_options(p)
     p.add_argument("--target", choices=TARGET_NAMES, required=True)
-    p.add_argument("--deep", action="store_true", help="deep extraction (slower, more thorough)")
+    p.add_argument("--deep", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("text")
 
     p = sub.add_parser("worker", help="run the Temporal worker (workflows, activities, both memory plugins)")
@@ -163,7 +163,7 @@ async def cmd_seed_board(ns: argparse.Namespace) -> int:
 
 async def cmd_remember(ns: argparse.Namespace) -> int:
     settings = _settings(ns)
-    write_id = await admin.write_text(_target(settings, ns.target), ns.text, deep=ns.deep)
+    write_id = await admin.write_text(_target(settings, ns.target), ns.text)
     print(f"write_id={write_id}")
     return 0
 
